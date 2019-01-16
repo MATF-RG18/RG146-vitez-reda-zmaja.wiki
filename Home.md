@@ -85,4 +85,15 @@ Kako smo prethodno za svaki cvor terena y koordinatu postavljali na 0 pa je tere
 Potrebno je da se prilikom pomeranja igraca njegova y pozicija uskladi sa y vrednoscu terena da bi igrac uvek stajao na terenu. Ovo se postize dodeljivanjem povratne vrednosti funkcije getTerrainHeight klase Terrain y koordinati igraca. Kako je igrac retko tacno na poziciji cvora terena vec negde unutar kvadrata koje grade 4 cvora, visinu na kojoj je igrac racunamo pomocu aproksimacije interpolacijom u zavisnosti u kom delu kvadrata se igrac nalazi. Racunanje vrednosti interpolacije vrsimo  barryCentric funkcijom u biblioteci Math.
 
 ### Kutija neba
-Prikaz neba u programu je postavljanje kocke koja za teksturu svake stranice ima teksturu neba koja spojena daje iluziju kontinuiranog prikaza neba. Kutija neba treba da se pomera zajedno sa igracem tako da igrac nikada ne moze da je napusti. U klasi SkyboxRenderer(SkyboxRenderer.cpp i SkyboxRenderer.h) kreiramo kocku neba zadavanjem koordinata, zatim pomocu VaoLoader ucitavamo teksture neba i objedinjujemo ih u jednu CUBEMAP teksturu.
+Prikaz neba u programu je postavljanje kocke koja za teksturu svake stranice ima teksturu neba koja spojena daje iluziju kontinuiranog prikaza neba. Kutija neba treba da se pomera zajedno sa igracem tako da igrac nikada ne moze da je napusti. U klasi SkyboxRenderer(SkyboxRenderer.cpp i SkyboxRenderer.h) kreiramo kocku neba zadavanjem koordinata, zatim pomocu VaoLoader ucitavamo teksture neba i objedinjujemo ih u jednu CUBEMAP teksturu koja se sastoji od 6 delova. Klasa SkyboxTextureData(SkyboxTextureData.cpp  i SkyboxTextureData.h namespace texture) skladisti visinu i sirinu teksture kao bafer tipa char koji redom skladisti nizove vrednosti crvene, zelene, plave i prozirnosti, vrednosti su i intervalu [0,255]. Podaci iz bafera se ucitvaju glTexImage2D funkcijom i dodeljuju stranici kocke. U SkyboxRenderer klase se takodje koristi klasa SkyboxShader(SkyboxShader.cpp i SkyboxShader.h namespace shader) koja povezuje kutiju neba sa uniformnom promenljivom koja se posle koristi u sejder programima kutije neba.
+
+### Smena dana i noci(ima bag ponekad ne funckionise dok se kamera ili igrac ne pomeri)
+Kako bi program bio zanimljiviji ucitavamo dve kutije neba(dnevnu i nocnu) koje se vremenom smenjuju. Ovo se dogadja u klasi SkyboxRenderer gde se izracunava blend faktor koji odredjuje prozirnost jedne kutije neba u odnosu na drugu. Blend faktor je u intervalu [0,1] gde 0 znaci da je prva kutija neba vidljiva 100% a druga 0%,a za 1 vazi obratno. Stoga ciklicnim kretanjem vrednosti blend faktora od 0 do 1 u zavisnosti od vremena dobijamo iluziju smene dana i noci.
+
+#### U poslednjoj fazi programa mozemo ucitati neravan teren koji realnije izgleda i dodati dnevno i nocno nebo sa smenom, takodje mozemo rotirati kutiju neba da bi dobili iluziju pomeranja oblaka. Takodje pozicija igraca ce se prilagodjavati visini terena.
+
+### Izgled programa tokom ove faze (dnevno nebo)
+>![Faza 6 programa (dan)](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Day.png)
+
+### Izgled programa tokom ove faze (nocno nebo)
+>![Faza 6 programa (noc)](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Night.png)
