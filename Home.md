@@ -1,3 +1,6 @@
+# Proces izrade projekta po fazama
+
+
 # Faza 1
 
 ## Kreiranje osnovnih delova programa
