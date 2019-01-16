@@ -39,3 +39,16 @@ Kako je potrebno da nas pogled na svet u programu ne bude fiksan vec da mozemo d
 
 ## Izgled programa tokom ove faze
 >![Faza 3 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage3.png)
+
+# Faza 4
+
+### Ucitavanje slozenih 3D modela i kreiranje glavnog karaktera
+Kreirana je klasa ObjLoader(ObjLoader.cpp i ObjLoader.h namespace core) koji ucitava .obj fajl koji cuva informacije o 3D objektu, obradjuje ga da bi dobili nizove indeksa, pozicija, koordinata i normala koje ucitavamo u VAO i dobijeni VAO identifikator pridruzujemo instanci klase RawModel. Jedan od modela se posebno izdvaja a to je glavni karakter, posto je on posebni entitet kreirana je klasa Player(Player.cpp i Player.h namespace entity) koja sadrzi sve informacije kao i klasa Entity i jos dodatne informacije kao sto su brzina kretanja igraca, brzina rotacije, obradjivanje ulaza sa tastature radi izracunavanja nove pozicije igraca itd. 
+
+### Osvetljenje
+Kreirana je klasa Light(Light.cpp i Light.h namespace entity) kaja cuva parametre osvetljenja kao sto su pozicija izvora svetla i boja svetla. Prilikom renderovanja pomocu sejder programa kombinujemo boju svetla koja se vezuje za uniformnu promenljivu i boju objekta da bi dobili novu boju objekta. U ovom delu obrade objekta nam je potreban niz normala koji se obradjuje u sejder programu radi realisticnijeg prikaza objekta pod svetlom kao sto je prikaz sjaja, refleksije i senki. Kako ne bih ulazio u detalje vise o tome moze da se nadje na [ovde](https://learnopengl.com/Lighting/Basic-Lighting).
+
+#### Za sada mozemo da ucitamo obj fajl kreiran Blenderom ili nekim drugim program za obradu 3D modela kao i da vidimo kako ce model izgledati pod razlicitim osvetljenjem.
+
+## Izgled programa tokom ove faze
+>![Faza 4 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage4.png)
