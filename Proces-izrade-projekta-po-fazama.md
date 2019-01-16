@@ -5,7 +5,7 @@
 Kreirana klasa Engine(Engine.cpp i Engine.h namespace core) koja je zaduzena za glut i OpenGL inicijalizacije, takodje je kreiran i Test.cpp fajl koji sluzi za pokretanje programa.
 U ovoj fazi program kreira prazan prozor bele pozadine.
 
-## Izgled programa tokom ove faze
+### Izgled programa tokom ove faze
 
 >![Faza 1 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Basic_program.png)
 
@@ -23,7 +23,7 @@ Sada sejder programi pocinju da imaju pravu ulogu tako sto ce startovanjem iz Re
 
 #### Sada posle svega smo u stanju da iscrtamo na ekran kvadrat koji je teksturisan. Izgleda kao mnogo muke za tako mali ucinak ali to je baza koja ce uz manje izmene funkcionisati i za mnogo slozenije 3D objekte
 
-## Izgled programa tokom ove faze
+### Izgled programa tokom ove faze
 >![Faza 2 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage2.png)
 
 # Faza 3
@@ -37,7 +37,7 @@ Kako je potrebno da nas pogled na svet u programu ne bude fiksan vec da mozemo d
 
 #### Nakon dorade projekta u mogucnosti smo da kao primer iscrtamo kocku koja je entitet i da joj povecavamo parametre rotacije tako da cemo imati rotirajucu kocku. Takodje mozemo povecavati parametre kamere da bi dobili efekat konstantnog zumiranja i odzumiranja.
 
-## Izgled programa tokom ove faze
+### Izgled programa tokom ove faze
 >![Faza 3 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage3.png)
 
 # Faza 4
@@ -50,5 +50,5 @@ Kreirana je klasa Light(Light.cpp i Light.h namespace entity) kaja cuva parametr
 
 #### Za sada mozemo da ucitamo obj fajl kreiran Blenderom ili nekim drugim program za obradu 3D modela kao i da vidimo kako ce model izgledati pod razlicitim osvetljenjem.
 
-## Izgled programa tokom ove faze
+### Izgled programa tokom ove faze
 >![Faza 4 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage4.png)
