@@ -75,3 +75,14 @@ U klasama Camera i Player se na osnovu obrade ulaza sa tastature koji se cuva u 
 
 ### Izgled programa tokom ove faze
 >![Faza 5 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage5.png)
+
+# Faza 6
+
+### Generisanje neravnog terena pomocu visinskih mapa
+Kako smo prethodno za svaki cvor terena y koordinatu postavljali na 0 pa je teren bio ravan. Sada cemo uz pomoc grejskejl fotografije mapirati tacku na slici sa cvorom terena i na osnovu RGB vrednosti tacke na slici izracunati visinu terena. Kako pomocu biblioteke ImageMagick mozemo dobiti vrednosti R G B vrednosti koje su u intervalu [0,1] mnozenjem tih vrednosti dobijamo vrednost koju mnozimo parametrom maksimalne visine terena cime dobijamo vrednost u intervalu [0, MAX_HEIGHT] i tu vrednost pridruzujemo y koordinati cvora terena.
+
+### Koalizija terena i igraca (ima bag ne funkcionise ispravno)
+Potrebno je da se prilikom pomeranja igraca njegova y pozicija uskladi sa y vrednoscu terena da bi igrac uvek stajao na terenu. Ovo se postize dodeljivanjem povratne vrednosti funkcije getTerrainHeight klase Terrain y koordinati igraca. Kako je igrac retko tacno na poziciji cvora terena vec negde unutar kvadrata koje grade 4 cvora, visinu na kojoj je igrac racunamo pomocu aproksimacije interpolacijom u zavisnosti u kom delu kvadrata se igrac nalazi. Racunanje vrednosti interpolacije vrsimo  barryCentric funkcijom u biblioteci Math.
+
+### Kutija neba
+Prikaz neba u programu je postavljanje kocke koja za teksturu svake stranice ima teksturu neba koja spojena daje iluziju kontinuiranog prikaza neba. Kutija neba treba da se pomera zajedno sa igracem tako da igrac nikada ne moze da je napusti. U klasi SkyboxRenderer(SkyboxRenderer.cpp i SkyboxRenderer.h) kreiramo kocku neba zadavanjem koordinata, zatim pomocu VaoLoader ucitavamo teksture neba i objedinjujemo ih u jednu CUBEMAP teksturu.
