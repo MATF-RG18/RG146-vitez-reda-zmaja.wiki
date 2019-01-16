@@ -12,7 +12,6 @@ U ovoj fazi program kreira prazan prozor bele pozadine.
 # Faza 2
 
 ### Koriscenje podataka o jednostavnijim objektima za njihov prikaz na ekranu
-
 Kreirane klase RawModel(RawModel.cpp i RawModel.h namespace model), VaoLoader(VaoLoader.cpp i VaoLoader.h namespace core) i Render(Render.cpp i Render.h namespace core). Klasa Vao loader je ucitavala VAO(VertexArrayBuffer) koji se stoji od vise VBO(VertexBufferObject)-a u kojima se cuvaju nizovi indeksa i koordinate pozicija, normala i tekstura cvorova(tacaka) objekta. Kao rezultat ucitavanja u VAO dobijamo indentifikator VAO-a pridruzen objektu koji se zajedno sa brojem cvorova cuva u klasi RawModel. Pozivanjem klase Render prvo pripremamo teren za iscrtavanjem(raznim OpenGL i glut funkcijama kao sto je glClearColor i zatim koriscenjem podataka iz klase RawModel uz odgovarajuce OpenGL funkcije(glBindVertexArray, glDrawArray, ...) iscrtavamo sadrzaj na ekran.
 
 ### Koriscenje sejder programa
@@ -20,10 +19,23 @@ Kreirana klasa Shader(Shader.cpp i Shader.h namespace shader) koja sluzi za komp
 
 ### Koriscenje tekstura
 Kreirane klase ModelTexture(ModelTexture.cpp i ModelTexture.h namespace texture) i TexturedModel(TexturedModel.cpp i TexturedModel.h namespace model). Pomocu klase VaoLoader citamo fajl koji sadrzi teksturu u png formatu koji se ucitava pomocu OpenGL funkcija(glGenTextures, glBindTexture ,glTexImage2D, ...) i kao rezultat dobijamo identifikator teksture koji se cuva u klasi ModelTexture. Klasa TexturedModel objedinjuje objekt sa njegovom teksturom tako sto cuva instancu klase RawModel zajedno sa instancom klase ModelTexture. Time jednom ucitani objekat ili teksturu mozemo koristiti na vise mesta i nacina(na primer mozemo koristiti istu instancu klase ModelTexture za sto i stolicu).
-Sada sejder programi pocinju da imaju pravu ulogu tako sto ce startoanjem iz Render klase na osnovu ranije ucitanih koordinata tekstura objekta u VAO mapirati te koordinate sa koordinatama slike teksture i kao rezultat svakom cvoru ce biti pridruzena boja tacke sa slike koja je dobijena mapiranjem sejder programa.
+Sada sejder programi pocinju da imaju pravu ulogu tako sto ce startovanjem iz Render klase na osnovu ranije ucitanih koordinata tekstura objekta u VAO mapirati te koordinate sa koordinatama slike teksture i kao rezultat svakom cvoru ce biti pridruzena boja tacke sa slike koja je dobijena mapiranjem sejder programa.
 
 #### Sada posle svega smo u stanju da iscrtamo na ekran kvadrat koji je teksturisan. Izgleda kao mnogo muke za tako mali ucinak ali to je baza koja ce uz manje izmene funkcionisati i za mnogo slozenije 3D objekte
 
 ## Izgled programa tokom ove faze
 >![Faza 2 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage2.png)
 
+# Faza 3
+
+### Upotreba entiteta i matrica transformacije
+Kreirana klasa (Entity.cpp i Entity.h namespace entity) koja je zapravo instanca klase TexturedModel i sluzi da jednom kreiran i teksturisan model mozemo koristiti na vise mesta u programo tako sto cemo entitetu pridruziti razlicite transformacije. Tako na primer mozemo napraviti listu entita pod nazivom suma gde ce svaki entitet sadrzati istu instancu klase Textured model uz na primer nasumicne parametre za transliranje, rotiranje i skaliranje gde cemo kao rezultat dobiti teksturisane modele drveca razbacane po ekranu gde je svako drvo razlicite velicite ili je zakrivljeno. Takodje bi bilo neefikasno da svaki model obradjujemo i na svaku koordinatu primenjujemo transformacije koje su zadate. Umesto toga iskoristicemo sejder programe jer svakako svaka tacka koja se iscrtava vec mora da prodje njihovu obradu zbog teksturisanja pa cemo ujedno odraditi i transformacije cime cemo dosta dobiti na brzini. Da bi to bilo moguce potrebno je kreirati matricu transformacije, zbog toga ali i drugih matrica koje ce kasnije biti potrebne kreirana je biblioteka Math(Math.cpp i Math.h namespace utility) koja ce sluziti za razne matematicke obrade kao sto je i kreiranje matrice transformacije(Koristi se OpenGL Mathematics biblioteka glm) . Prilikom renderovanja u klasi Render za svaki entitet kreiracemo matricu transformacije na osnovu parametara koji se cuvaju u klasi Entity. Da bi sejder programi mogli da koriste matricu matricu moramo u Sejder klasi vezati za takozvanu uniformu promenljivu koja omogucava sejder programima da pristupe promenljivoj na osnovu njenog imena. Kako u sejder programima ima podrzan rad sa matricama svaki cvor koji prodje kroz sejder ce biti pomnozen matricom transformacije cime cemo na kraju dobiti transformisan model.
+
+### Kreiranje kamere i koriscenje matrica pogleda i projekcije
+Da bi prikazani entiteti izgledali realnije (npr da su udaljeniji predmeti manji od blizih) potrebna nam je matrica projekcije koju kreiramo unutar klase Render(trebalo bi u klasi Math ali zbog problema u implementaciji bi onda doslo do kruznog ukljucivanja zaglavlja). Matricu projekcije sluzi da definise nacin preslikavanja 3D obejkta u programu u 2D objekte koje vidimo na ekranu. Tokom renderovanja kreira se matrica projekcije na osnovu zadatih parametara(npr da li zelimo perspektivnu ili izometrijsku projekciju, koju zapreminu pogleda zelimo ...) i u Shader klasi se vezuje za uniformnu promenljivu da bi sejder program prilikom obrade nekog cvora mogao da pomnozi matricu sa koordinatama cvora.
+Kako je potrebno da nas pogled na svet u programu ne bude fiksan vec da mozemo da se krecemo kroz njega potrebna nam je kamera i matrica pogleda. Tacnije kamere uvek ostaje na fiksnom mestu a ceo svet se transformise da bi izgledalo kao da se kamera krece kroz njega. Klasa Camera(Camera.cpp i Camera.h namespace entity) sadrzi informacije o trenutnoj poziciji nase zamisljenje kamere u svetu, kao i o uglu koji zaklapa sa sve tri ose. Te informacije se koriste da se pre faze renderovanja pomocu biblioteke Math izracuna matrica pogleda koja ce pomocu sejder programa sve prikazane modele transformisati suprotno od transformacije kamere da bi smo dobili osecaj kretanja kamere po svetu.
+
+#### Nakon dorade projekta u mogucnosti smo da kao primer iscrtamo kocku koja je entitet i da joj povecavamo parametre rotacije tako da cemo imati rotirajucu kocku. Takodje mozemo povecavati parametre kamere da bi dobili efekat konstantnog zumiranja i odzumiranja.
+
+## Izgled programa tokom ove faze
+>![Faza 3 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage3.png)
