@@ -10,7 +10,7 @@ U ovoj fazi program kreira prazan prozor bele pozadine.
 
 ### Izgled programa tokom ove faze
 
->![Faza 1 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Basic_program.png)
+>![Faza 1 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage1.png)
 
 # Faza 2
 
@@ -93,7 +93,9 @@ Kako bi program bio zanimljiviji ucitavamo dve kutije neba(dnevnu i nocnu) koje 
 #### U poslednjoj fazi programa mozemo ucitati neravan teren koji realnije izgleda i dodati dnevno i nocno nebo sa smenom, takodje mozemo rotirati kutiju neba da bi dobili iluziju pomeranja oblaka. Takodje pozicija igraca ce se prilagodjavati visini terena.
 
 ### Izgled programa tokom ove faze (dnevno nebo)
->![Faza 6 programa (dan)](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Day.png)
+>![Faza 6 programa (dan)](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage6_Day.png)
 
 ### Izgled programa tokom ove faze (nocno nebo)
->![Faza 6 programa (noc)](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Night.png)
+>![Faza 6 programa (noc)](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage6_Night.png)
+
+# Faza 7
