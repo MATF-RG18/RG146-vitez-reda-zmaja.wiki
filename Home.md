@@ -99,3 +99,6 @@ Kako bi program bio zanimljiviji ucitavamo dve kutije neba(dnevnu i nocnu) koje 
 >![Faza 6 programa (noc)](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage6_Night.png)
 
 # Faza 7
+
+### Izgled programa tokom ove faze (nocno nebo)
+>![Faza 7 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage7.png)
