@@ -114,11 +114,23 @@ Kako je neophodno odredjene informacije prikazati tekstualno nastala je potreba 
 
 # Faza 8
 
+### Koalizija terena i entiteta u igri (ispravljen bag)
+Sada se igrac ali i ostali entiteti u igri ispravno pozicioniraju na povrsinu terena. Problem je bio sto se u funkciji za interpolaciju izmedju tacaka trougla salju neispravne koordinate tacke za koju trazimo visinu. Koordinate tacke trebaju biti u intervalu [0,1] jer je deo terena na kojem je tacka sveden na trougao sa jedinicnim koordinatama. Zbog nepaznje prilikom kucanja koda nisu eksplicitno kastovane int vrednosti u float pa je doslo do int deljenja i uvek su prosledjivane koordinate (0,0).
+
+### Novi sistem za ucitavanje raznih vrsta modela.
+Sa koriscenja tinyObj biblioteke i klase ObjLoader(ObjLoader.cpp i ObjLoader.h namespace core) preslo se na koriscenje Assimp biblioteke i klase Loader(Loader.cpp i Loader.h namespace core). Klasa loader nam omogucava da ucitamo 3 vrste modela: RawModel koji se sastoji od jednog ili vise delova(meseva eng. meshes) i nema teksturu; TexturedModel koji se sastoji od RawModela i vektora tekstura gde savaka tekstura odgovara jednom delu RawModel-a; AnimatedModel(AnimatedModel.cpp i AnimatedModel.h namespace model) koji se sastoji od TexturedModel-a, liste kostiju gde svaka kost predstavlja instancu klase Bone(Bone.cpp i Bone.h namespace model) i ona je hijerarhijski glavna kost dela modela, liste broja kostiju gde svaki broj odgovora ukupnom broju kostiju u delu modela, kao i listom animacije koje su instance klase Animation(Animation.cpp i Animation.h namespace animation) . Koriscenjem biblioteke assimp imamo mogucnost ucitavanja sirokog spekra fajlova kao sto su .obj, .dae, .fbx i drugi popularni fajlovi za cuvanje podataka o modelu.
+
+### Iscrtavanje skeletalnog modela(delimicno funkcionise i ima bag)
+
+### Iscrtavanje animacija(nije provereno da li funkcionise zbog prethodnog baga)
+
 ### Izgled programa tokom ove faze
 >![Faza 8 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage8.png)
 
 
 # Faza 9
+
+### Cesticni sistem
 
 ### Izgled programa tokom ove faze
 >![Faza 9 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage9.png)
