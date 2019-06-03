@@ -110,3 +110,16 @@ Kako je neophodno odredjene informacije prikazati tekstualno nastala je potreba 
 
 ### Izgled programa tokom ove faze
 >![Faza 7 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage7.png)
+
+
+# Faza 8
+
+### Izgled programa tokom ove faze
+>![Faza 8 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage8.png)
+
+
+# Faza 9
+
+### Izgled programa tokom ove faze
+>![Faza 9 programa](https://github.com/MATF-RG18/RG146-vitez-reda-zmaja/blob/master/screenshots/Program_Stage9.png)
+
